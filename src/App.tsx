@@ -653,13 +653,10 @@ export default function App() {
               <button disabled={!account} onClick={previewWrap}>Preview wrap</button>
             </div>
             <div className="row">
-              <label>
-                Side
-                <select value={side} onChange={(e) => setSide(e.target.value as 'buy' | 'sell')}>
-                  <option value="buy">Buy with {quoteMeta.symbol}</option>
-                  <option value="sell">Sell {baseMeta.symbol}</option>
-                </select>
-              </label>
+              <div className="side-toggle" role="group" aria-label="Trade side">
+                <button type="button" className={side === 'buy' ? 'primary' : ''} onClick={() => setSide('buy')}>Buy with {quoteMeta.symbol}</button>
+                <button type="button" className={side === 'sell' ? 'primary' : ''} onClick={() => setSide('sell')}>Sell {baseMeta.symbol}</button>
+              </div>
               <label>Amount ({side === 'buy' ? quoteMeta.symbol : baseMeta.symbol})<input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" /></label>
               <label>Slippage (bps)<input type="number" min={0} max={5000} value={slippageBps} onChange={(e) => setSlippageBps(Number(e.target.value))} /></label>
               <button className="primary" disabled={!account} onClick={previewTrade}>Quote &amp; preview {side}</button>
