@@ -1,0 +1,26 @@
+{
+  "name": "giwa-pump",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "verify:deployment": "node scripts/verify-deployment.mjs",
+    "verify:configs": "node scripts/list-configs.mjs"
+  },
+  "dependencies": {
+    "@ammora-protocol/sdk": "0.4.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.55.18"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
