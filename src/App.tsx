@@ -53,6 +53,7 @@ import {
   publicClient,
   shortAddr,
   sleep,
+  withRpcRetry,
   type FeePreset,
 } from './ammora';
 
@@ -373,9 +374,10 @@ export default function App() {
     try {
       setBusy('Reading curve state…');
       const curve = curveInput as Address;
-      const head = await publicClient.getBlockNumber();
+      const head = await withRpcRetry(() => publicClient.getBlockNumber());
       const client = curveClient(curve);
-      const [state, prog] = await Promise.all([client.getStateAtBlock(head), client.getMigrationProgressAtBlock(head)]);
+      const state = await withRpcRetry(() => client.getStateAtBlock(head));
+      const prog = await withRpcRetry(() => client.getMigrationProgressAtBlock(head));
       setCurveState(state);
       setProgress(prog);
       setBlock(head);
@@ -383,7 +385,8 @@ export default function App() {
         symbol: await publicClient.readContract({ address: token, abi: erc20Abi, functionName: 'symbol' }),
         decimals: await publicClient.readContract({ address: token, abi: erc20Abi, functionName: 'decimals' }),
       });
-      const [bm, qm] = await Promise.all([meta(state.baseToken), meta(state.quoteToken)]);
+      const bm = await withRpcRetry(() => meta(state.baseToken));
+      const qm = await withRpcRetry(() => meta(state.quoteToken));
       setBaseMeta(bm);
       setQuoteMeta(qm);
       if (account) {

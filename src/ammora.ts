@@ -45,10 +45,26 @@ export const giwaSepolia = defineChain({
 /** Read-only client. Paced + long timeout: the public GIWA RPC is rate-limited. */
 export const publicClient = createPublicClient({
   chain: giwaSepolia,
-  transport: http(RPC_URL, { retryCount: 2, timeout: 30_000, batch: false }),
+  transport: http(RPC_URL, { retryCount: 5, retryDelay: 1_500, timeout: 30_000, batch: false }),
 });
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Retry transient RPC failures (rate limit / flaky public endpoint) with backoff. */
+export async function withRpcRetry<T>(fn: () => Promise<T>, attempts = 4): Promise<T> {
+  let last: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      last = e;
+      const msg = e instanceof Error ? e.message : String(e);
+      if (!/RPC Request failed|rate|429|timeout|fetch/i.test(msg) || i === attempts - 1) throw e;
+      await sleep(1_500 * (i + 1));
+    }
+  }
+  throw last;
+}
 
 export interface FeePreset {
   /** Total bonding-curve trade fee, bps of the traded amount. */
