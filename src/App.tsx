@@ -657,8 +657,8 @@ export default function App() {
             </div>
             <div className="row">
               <div className="side-toggle" role="group" aria-label="Trade side">
-                <button type="button" className={side === 'buy' ? 'primary' : ''} onClick={() => setSide('buy')}>Buy with {quoteMeta.symbol}</button>
-                <button type="button" className={side === 'sell' ? 'primary' : ''} onClick={() => setSide('sell')}>Sell {baseMeta.symbol}</button>
+                <button type="button" className={side === 'buy' ? 'primary' : ''} onClick={() => { setSide('buy'); setAmount('0.001'); }}>Buy with {quoteMeta.symbol}</button>
+                <button type="button" className={side === 'sell' ? 'primary' : ''} onClick={() => { setSide('sell'); setAmount('10000'); }}>Sell {baseMeta.symbol}</button>
               </div>
               <label>Amount ({side === 'buy' ? quoteMeta.symbol : baseMeta.symbol})<input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" /></label>
               <label>Slippage (bps)<input type="number" min={0} max={5000} value={slippageBps} onChange={(e) => setSlippageBps(Number(e.target.value))} /></label>
